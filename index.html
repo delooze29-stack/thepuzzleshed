@@ -300,7 +300,7 @@ async function tally(){
     ]);
     /* Fair play: players on hold don't show, just like in the game. */
     const cleared={};cl.docs.forEach(d=>cleared[d.id]=+d.data().day||0);
-    const lucky={};recent.docs.forEach(d=>{const x=d.data();if(x.won&&x.guesses===1&&x.day-R_BASE>(cleared[x.uid]||0))lucky[x.uid]=(lucky[x.uid]||0)+1});
+    const lucky={};recent.docs.forEach(d=>{const x=d.data();if(x.won&&x.guesses===1&&x.day-R_BASE>(cleared[x.uid]||0))lucky[x.uid]=(lucky[x.uid]||0)+(x.secs>0&&x.secs<10?2:1)});
     const by={};
     q.docs.forEach(d=>{const x=d.data();if((lucky[x.uid]||0)>=LUCKY_HOLD)return;
       const r=by[x.uid]||(by[x.uid]={name:x.name,pts:0,secs:0});r.pts+=x.points||0;r.secs+=x.secs||0});
